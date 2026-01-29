@@ -1,0 +1,108 @@
+@model ReservationAddViewModel
+@{
+    ViewData["Title"] = "Make Reservation";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="h4 mb-0">Make a Reservation</h2>
+                </div>
+                <div class="card-body">
+                    @if (Model.Reservation.RestaurantName != null)
+                    {
+                        <div class="alert alert-success">
+                            <h6>Restaurant Selected:</h6>
+                            <p class="mb-0">@Model.Reservation.RestaurantName</p>
+                        </div>
+                    }
+
+                    <form method="post" asp-action="Add" asp-controller="Reservation">
+                        <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                        @if (string.IsNullOrEmpty(Model.Reservation.RestaurantName))
+                        {
+                            <div class="mb-3">
+                                <label class="form-label">Restaurant</label>
+                                <select class="form-control" asp-for="Reservation.RestaurantId" onchange="updateRestaurantInfo()" required>
+                                    <option value="">Select a restaurant...</option>
+                                    <!-- Restaurants will be populated here via JavaScript -->
+                                </select>
+                                <input type="hidden" asp-for="Reservation.RestaurantName" id="selectedRestaurantName" />
+                                <span asp-validation-for="Reservation.RestaurantId" class="text-danger"></span>
+                            </div>
+
+                            <div id="restaurantInfo" style="display: none;" class="alert alert-info mb-3">
+                                <h6>Selected Restaurant:</h6>
+                                <p id="restaurantDetails"></p>
+                            </div>
+                        }
+                        else
+                        {
+                            <input type="hidden" asp-for="Reservation.RestaurantId" />
+                            <input type="hidden" asp-for="Reservation.RestaurantName" />
+                        }
+
+                        <div class="mb-3">
+                            <label asp-for="Reservation.date" class="form-label">Reservation Date & Time</label>
+                            <input asp-for="Reservation.date" class="form-control" type="datetime-local" />
+                            <span asp-validation-for="Reservation.date" class="text-danger"></span>
+                            <small class="form-text text-muted">Please select a future date and time.</small>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="submit" class="btn btn-success">Make Reservation</button>
+                            <a href="@Url.Action("Index", "Restaurant")" class="btn btn-secondary">Back to Restaurants</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // In a real application, you would fetch restaurants from an API
+        // For now, we'll use a simple example
+        const restaurants = [
+            { id: '507f1f77bcf86cd799439011', name: 'Sample Restaurant 1', cuisine: 'Italian' },
+            { id: '507f1f77bcf86cd799439012', name: 'Sample Restaurant 2', cuisine: 'Chinese' },
+            { id: '507f1f77bcf86cd799439013', name: 'Sample Restaurant 3', cuisine: 'Mexican' }
+        ];
+
+        function updateRestaurantInfo() {
+            const select = document.getElementById('Reservation_RestaurantId');
+            const selectedValue = select.value;
+            const restaurantInfo = document.getElementById('restaurantInfo');
+            const restaurantDetails = document.getElementById('restaurantDetails');
+            const restaurantName = document.getElementById('selectedRestaurantName');
+
+            if (selectedValue) {
+                const restaurant = restaurants.find(r => r.id === selectedValue);
+                restaurantDetails.textContent = `${restaurant.name} - ${restaurant.cuisine}`;
+                restaurantInfo.style.display = 'block';
+                restaurantName.value = restaurant.name;
+            } else {
+                restaurantInfo.style.display = 'none';
+                restaurantName.value = '';
+            }
+        }
+
+        // Populate restaurant dropdown on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const select = document.getElementById('Reservation_RestaurantId');
+            if (select) {
+                restaurants.forEach(restaurant => {
+                    const option = document.createElement('option');
+                    option.value = restaurant.id;
+                    option.textContent = `${restaurant.name} (${restaurant.cuisine})`;
+                    select.appendChild(option);
+                });
+            }
+        });
+    </script>
+}

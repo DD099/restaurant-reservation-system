@@ -1,0 +1,145 @@
+# MongoDB Restaurant Reservation System .gitignore
+
+## ASP.NET Core
+bin/
+obj/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+
+## NuGet
+packages/
+*.nuget.props
+*.nuget.targets
+
+## Visual Studio
+.vs/
+*.vs/
+.vscode/
+
+## Visual Studio Code
+.vscode/
+
+## JetBrains Rider
+.idea/
+*.sln.iml
+*.ipr
+*.iws
+
+## Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## macOS
+.DS_Store
+
+## Linux
+*~
+
+## MongoDB
+# MongoDB log files
+*.log
+mongod.log
+mongos.log
+
+# MongoDB data files (if stored locally)
+/data/
+/db/
+
+## Application specific
+# Environment files with sensitive data
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Application data files
+*.db
+*.sqlite
+*.mdb
+
+## Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+## Security
+# Certificate files
+*.pfx
+*.p12
+*.key
+*.crt
+*.cert
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+## IDE and Editor files
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# Vim
+*.un~
+Session.vim
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+## Testing
+# Test results
+TestResults/
+*.trx
+*.html
+*.xml
+
+## Documentation
+# Generated documentation
+docs/
+documentation/
+
+## Deployment
+# Azure deployment files
+.azure-pipelines/
+appsettings.Production.json
+appsettings.Staging.json
+
+# Docker
+.dockerignore
+Dockerfile.debug
+
+# Heroku
+Procfile

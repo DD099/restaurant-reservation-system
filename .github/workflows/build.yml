@@ -1,0 +1,49 @@
+# GitHub Actions workflow for Restaurant Reservation System
+name: Build and Test
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '9.0.x'
+
+    - name: Restore dependencies
+      run: dotnet restore
+
+    - name: Build
+      run: dotnet build --no-restore
+
+    - name: Test
+      run: dotnet test --no-build --verbosity normal
+
+  # Optional: Add MongoDB integration test job
+  # Note: This requires MongoDB service setup
+  # test-with-mongodb:
+  #   runs-on: ubuntu-latest
+  #   services:
+  #     mongodb:
+  #       image: mongo:latest
+  #       ports:
+  #         - 27017:27017
+  #   steps:
+  #   - uses: actions/checkout@v4
+  #   - name: Setup .NET
+  #     uses: actions/setup-dotnet@v4
+  #     with:
+  #       dotnet-version: '9.0.x'
+  #   - name: Restore dependencies
+  #     run: dotnet restore
+  #   - name: Run integration tests
+  #     run: dotnet test --configuration Release --no-build

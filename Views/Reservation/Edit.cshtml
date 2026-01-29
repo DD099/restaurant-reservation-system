@@ -1,0 +1,45 @@
+@model Reservation
+@{
+    ViewData["Title"] = "Edit Reservation";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="h4 mb-0">Edit Reservation</h2>
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-action="Edit" asp-controller="Reservation">
+                        <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="RestaurantId" />
+
+                        <div class="mb-3">
+                            <label class="form-label">Restaurant</label>
+                            <input type="text" class="form-control" asp-for="RestaurantName" readonly />
+                            <small class="form-text text-muted">Restaurant cannot be changed when editing a reservation.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="date" class="form-label">Reservation Date & Time</label>
+                            <input asp-for="date" class="form-control" type="datetime-local" />
+                            <span asp-validation-for="date" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="submit" class="btn btn-primary">Update Reservation</button>
+                            <a href="@Url.Action("Index", "Reservation")" class="btn btn-secondary">Back to List</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
